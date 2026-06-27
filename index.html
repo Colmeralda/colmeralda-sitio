@@ -30,6 +30,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(248,245,239,0.96);backdr
 .brand-text{display:flex;flex-direction:column;line-height:1.2;}
 .brand-name{font-family:'Newsreader',serif;font-size:18px;font-weight:600;letter-spacing:0.5px;color:var(--navy);white-space:nowrap;}
 .brand-sub{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:700;white-space:nowrap;}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-shrink:0;z-index:60;}
+.menu-toggle span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;transition:.2s;}
 .nav-links{display:flex;gap:26px;align-items:center;}
 .nav-links a:not(.btn){font-size:15px;font-weight:500;color:var(--navy);opacity:0.85;}
 .nav-links a:not(.btn):hover{opacity:1;color:var(--emerald);}
@@ -159,7 +161,11 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.75);padding:54px 0 28
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.5);flex-wrap:wrap;gap:10px;}
 
 @media (max-width: 900px){
-  .nav-links{display:none;}
+  .menu-toggle{display:block;}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--cream);padding:8px 28px 22px;border-bottom:1px solid var(--border);box-shadow:0 16px 24px rgba(0,0,0,.08);}
+  .nav-links.open{display:flex;}
+  .nav-links a:not(.btn){padding:13px 0;width:100%;border-bottom:1px solid var(--border);}
+  .nav-links a.btn{margin-top:16px;width:100%;justify-content:center;}
   .hero-grid,.somos-grid,.agenda,.footer-grid,.compare-grid,.contact-grid,.page-head-grid{grid-template-columns:1fr;}
   .servicios-list,.areas-grid,.equipo-grid,.proof-strip{grid-template-columns:1fr;}
   .hero h1{font-size:36px;}
@@ -177,6 +183,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.75);padding:54px 0 28
         <span class="brand-sub">Empresa &amp; Litigio</span>
       </span>
     </a>
+    <button class="menu-toggle" aria-label="Abrir menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="nav-links">
       <a href="index.html" class="active">Inicio</a>
       <a href="areas-de-practica.html">Áreas de práctica</a>
